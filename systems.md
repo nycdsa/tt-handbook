@@ -36,6 +36,15 @@ Leadership/organizer-only tooling. Unlike the member-facing surfaces, these hand
 
 React/TypeScript app for managing new-member onboarding: coordinators assign new members to onboarders and track progress through the workflow. Repo: [`onboarder-app`](https://github.com/nycdsa/onboarder-app).
 
+### Superset — [superset.socialists.nyc](https://superset.socialists.nyc)
+
+Charts, dashboards and SQL queries over chapter data. Hosted via Cloudron (not the main K8s stack).
+
+- **Login:** Keycloak SSO. Keycloak groups are mapped to Superset roles with `AUTH_ROLES_MAPPING`.
+- **Config:** SSO and the group-role mapping are set in `/app/data/config/config_user.py`, edited through the File manager in the Cloudron interface. Restart the app after changing it.
+- **Permissions:** Alpha and Admin roles can query every data source. To limit who sees a dataset, give the group Gamma plus a role with `datasource access` to that dataset.
+- **Onboarder data:** Superset reads the onboarder production database as a read-only user that can only query views without names or contact details. See [`onboarder-app`](https://github.com/nycdsa/onboarder-app) pull requests [#366](https://github.com/nycdsa/onboarder-app/pull/366) (connection) and [#367](https://github.com/nycdsa/onboarder-app/pull/367) (views).
+
 ### Phone tree
 
 Mobile-first phone relay tool for organized call campaigns (TypeScript, Bun). Repo: [`phone-tree`](https://github.com/nycdsa/phone-tree).

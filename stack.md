@@ -20,7 +20,11 @@ The "DSA cloud" is a Kubernetes cluster on DigitalOcean, fully described as code
 
 ## Cloudron
 
-[Cloudron](https://www.cloudron.io/) is a self-hosting app platform (one-click installs of open-source apps). We use it for the wiki and Keycloak, outside the Pulumi-managed stack.
+[Cloudron](https://www.cloudron.io/) is a self-hosting app platform (one-click installs of open-source apps). We use it for the wiki, Keycloak and Superset, outside the Pulumi-managed stack.
+
+## Superset
+
+[Apache Superset](https://superset.apache.org/) is a tool for querying databases with SQL and building charts and dashboards.
 
 ## DokuWiki
 
